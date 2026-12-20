@@ -1,0 +1,10 @@
+{
+  "id": "caption.rise",
+  "version": 1,
+  "animation": {
+    "preset": "rise",
+    "entranceFrames": 12,
+    "distance": 0.075,
+    "background": "#19304a"
+  }
+}

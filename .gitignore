@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+*.log
+*.tmp
+.env*
+
+# Generated code index and machine-local agent configuration
+graphify-out/
+.codex/

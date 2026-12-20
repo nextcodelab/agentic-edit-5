@@ -1,0 +1,12 @@
+.extension-workspace .extension-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.extension-workspace .extension-tools{display:flex;justify-content:flex-start;gap:6px}
+.extension-workspace .extension-split{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:10px;min-height:180px;overflow:auto}
+.extension-workspace .extension-sidebar{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;min-width:0}
+.extension-sidebar button{text-align:left;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.extension-workspace .extension-details{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-width:0}
+.extension-page{width:100%;flex:1;min-height:0;overflow:auto;border:0;border-radius:0;padding:16px 20px;box-sizing:border-box}
+.extension-page .extension-split{grid-template-columns:minmax(170px,24%) minmax(0,1fr);flex:1}
+.extension-page .extension-sidebar{border-right:1px solid var(--line);padding-right:10px}
+.extension-page .extension-details{padding:0 12px}
+.extension-page .extension-details pre{max-height:none!important}
+@media(max-width:520px){.extension-page .extension-split{grid-template-columns:1fr 2fr}.extension-page .extension-details{padding:0}}

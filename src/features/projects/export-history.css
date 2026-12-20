@@ -1,0 +1,10 @@
+.export-history{width:min(760px,90vw);max-height:85vh;overflow:hidden}
+.export-history-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.export-history .export-history-list{display:flex;justify-content:flex-start;flex-direction:column;gap:4px;overflow-y:auto;min-height:0;max-height:56vh}
+.export-history-row{display:grid;grid-template-columns:58px minmax(0,1fr) max-content max-content;align-items:center;gap:8px;padding:7px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.export-format{display:grid;place-items:center;height:30px;color:var(--accent);border:1px solid var(--line);font-size:10px;font-weight:700;border-radius:3px}
+.export-history-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.export-history-info strong,.export-history-info small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.export-history-info small{color:var(--muted)}
+.export-history-info .export-path{font-size:10px}
+@media(max-width:600px){.export-history-row{grid-template-columns:58px minmax(0,1fr)}.export-history-row button{grid-row:2}}

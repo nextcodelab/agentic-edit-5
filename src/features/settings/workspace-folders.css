@@ -1,0 +1,5 @@
+.workspace-folders{width:min(540px,calc(100vw - 30px));max-height:calc(100vh - 36px);overflow:auto}
+.workspace-folder-row{display:grid;gap:5px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.workspace-folder-row small{color:var(--muted)}
+.workspace-folder-row code{padding:5px 6px;background:var(--surface);border:1px solid var(--line);border-radius:3px;overflow-wrap:anywhere;white-space:normal;color:var(--text)}
+.workspace-folder-actions{display:flex;gap:6px;flex-wrap:wrap}

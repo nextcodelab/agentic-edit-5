@@ -1,0 +1,14 @@
+.motion-graphics-inspector{border-top:1px solid var(--line);padding:8px 10px;min-width:0}
+.motion-graphics-inspector>header{display:flex;align-items:center;justify-content:space-between;min-height:24px;font-size:13px}
+.motion-graphics-inspector>form{padding:4px 0;display:flex;flex-direction:column;gap:7px}
+.motion-graphics-inspector .caption-fields{padding:0}
+.motion-graphics-inspector textarea{width:100%;min-height:58px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px;color:var(--text)}
+.motion-graphics-inspector input[type=color]{height:27px;padding:2px}
+.graphic-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.graphic-tabs button{justify-content:center;padding-inline:3px;font-size:10px}
+.graphic-tabs .action-icon{width:13px;height:13px}
+.graphic-position-panel{max-height:min(54vh,520px);overflow:auto}
+.graphic-position-panel .graphic-design-editor{margin:0;padding:7px}
+.graphic-position-panel .graphic-design-editor fieldset{padding:6px;margin:6px 0}
+.graphic-actions{display:flex;gap:5px;position:sticky;bottom:0;padding:6px 0 2px;background:var(--panel)}
+.graphic-actions .primary{margin-left:auto}

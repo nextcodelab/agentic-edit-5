@@ -1,0 +1,42 @@
+appId: studio.agentic.editorpro
+productName: Agentic Editor Pro
+directories:
+  output: release
+  buildResources: build
+asarUnpack:
+  - tools/local-generator.mjs
+  - tools/local-speech.ps1
+  - tools/editor.mjs
+  - tools/editor.cmd
+  - desktop/pipe.mjs
+files:
+  - dist/**/*
+  - desktop/**/*
+  - tools/local-generator.mjs
+  - tools/local-speech.ps1
+  - tools/editor.mjs
+  - tools/editor.cmd
+  - src/core/*.mjs
+  - src/engines/hyperframes/*.mjs
+  - .agents/skills/**/*
+  - package.json
+win:
+  icon: build/icon.ico
+  target:
+    - nsis
+    - appx
+mac:
+  icon: build/icon.icns
+  extendInfo:
+    NSMicrophoneUsageDescription: Record a voice-over for your local video project.
+  target:
+    - dmg
+    - mas
+  category: public.app-category.video
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+
+appx:
+  publisherDisplayName: Agentic Editor Pro
+  applicationId: AgenticEditorPro

@@ -1,0 +1,108 @@
+/* Semantic control tokens backed by the active Studio theme. */
+:root {
+  --ui-control-height: 24px;
+  --ui-control-height-large: 40px;
+  --ui-control-radius: 5px;
+  --ui-surface-radius: 9px;
+  --ui-control-padding-inline: 8px;
+  --ui-field-padding-inline: 6px;
+  --ui-control-border: var(--line);
+  --ui-control-surface: var(--raised);
+  --ui-field-surface: var(--bg);
+  --ui-control-text: var(--text);
+  --ui-control-hover: var(--hover);
+  --ui-control-focus: var(--focus);
+  --ui-control-accent: var(--accent);
+  --ui-control-on-accent: var(--accent-ink);
+  --ui-disabled-opacity: 0.45;
+}
+
+/* Optional visual profile. The compact editor geometry stays consistent. */
+:root[data-ui-style="material"] {
+  --ui-control-radius: 9px;
+  --ui-surface-radius: 12px;
+  --ui-control-padding-inline: 10px;
+  --ui-field-padding-inline: 8px;
+  --ui-field-surface: var(--surface);
+}
+
+:is(button, input, select, textarea) {
+  font: inherit;
+}
+
+button {
+  min-height: var(--ui-control-height);
+  padding: 2px var(--ui-control-padding-inline);
+  color: inherit;
+  line-height: 18px;
+  cursor: pointer;
+  background: var(--ui-control-surface);
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-control-radius);
+}
+
+button:where(:not(:disabled):hover) {
+  background: var(--ui-control-hover);
+}
+
+button:is(.primary, [data-variant="primary"]) {
+  color: var(--ui-control-on-accent);
+  background: var(--ui-control-accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+button:is(.primary, [data-variant="primary"]):where(:not(:disabled):hover) {
+  background: color-mix(in srgb, var(--ui-control-accent) 88%, var(--ui-control-hover));
+}
+
+input:where(:not([type="range"], [type="checkbox"], [type="radio"], [type="color"])), select, textarea {
+  min-height: var(--ui-control-height);
+  width: 100%;
+  padding-block: 3px;
+  padding-inline: var(--ui-field-padding-inline);
+  color: var(--ui-control-text);
+  background: var(--ui-field-surface);
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-control-radius);
+}
+
+textarea {
+  min-height: calc(var(--ui-control-height) * 2);
+  padding-block: 6px;
+  resize: vertical;
+}
+
+:is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ui-control-focus);
+  outline-offset: 1px;
+}
+
+:is(button, input, select, textarea):disabled {
+  opacity: var(--ui-disabled-opacity);
+  cursor: default;
+}
+
+:is(progress, input[type="range"], input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--ui-control-accent);
+}
+
+
+button[data-variant="quiet"] { background: transparent; border-color: transparent; }
+button[data-variant="quiet"]:where(:not(:disabled):hover) { background: var(--ui-control-hover); }
+button[data-variant="danger"] { background: var(--danger); color: var(--danger-ink); }
+button[data-variant="danger"]:where(:not(:disabled):hover) {
+  background: color-mix(in srgb, var(--danger) 88%, var(--ui-control-hover));
+}
+:where(button, summary):has(> .action-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+:is(button, input, select, textarea) {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button, input, select, textarea) { transition: none; }
+}

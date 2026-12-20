@@ -1,0 +1,71 @@
+.transcript-editor {
+  width: min(720px, 92vw);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 10px 35px var(--shadow);
+}
+.transcript-editor header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.transcript-body {
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.transcript-body label,
+.transcript-words {
+  width: 100%;
+}
+.transcript-body label.transcript-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+}
+.transcript-option input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+.transcript-words {
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  max-height: 35vh;
+  overflow: auto;
+}
+.transcript-words button {
+  border-color: transparent;
+  background: transparent;
+  padding: 2px 3px;
+  min-height: 22px;
+}
+.transcript-words button.selected,
+.transcript-words button.match {
+  background: var(--clip);
+  border-color: var(--accent);
+}
+.transcript-pauses,
+.transcript-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.transcript-confirm {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
