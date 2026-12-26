@@ -49,6 +49,8 @@ export interface LocalSkill {id:string;name:string;description:string;text:strin
 export interface CapCutDraftSummary {id:string;name:string;width:number;height:number;fps:number;durationFrames:number;segmentCount:number;warnings:Record<string,number>;sources:{id:string;path:string;name:string;selected:string|null}[]}
 export interface CapCutDraftResult {project:Project;imported:number;warnings:Record<string,number>}
 export interface DesktopApi {
+ planAgent(request:{provider:'codex'|'claude';prompt:string}):Promise<{message:string;commands:{command:string;args:string}[]}>;
+ cancelAgent():Promise<boolean>;
  soundConfigured():Promise<boolean>;
  configureSound(key:string):Promise<void>;
  searchSounds(query:string,page:number):Promise<SoundItem[]>;
@@ -112,7 +114,7 @@ export interface DesktopApi {
  devAction(action:'reload'|'inspect'):Promise<void>;
  windowControl(action:'minimize'|'maximize'|'close'):Promise<void>;
  setDirty(value:Project|null):Promise<void>;
- onCommand(fn: (command: {command:string;args:{action?:Action;asset?:Omit<Asset,'id'>;frame?:number;clipId?:string;graphicId?:string;captionId?:string;videoLayerId?:string;id?:string;status?:string;message?:string;progress?:number;panel?:string;value?:number;text?:string;speaker?:string;style?:CaptionStyle;startFrame?:number;frames?:number;template?:MotionGraphic['template'];color?:string;accent?:string;opacity?:number;design?:GraphicDesign;assetId?:string;track?:number;x?:number;y?:number;scale?:number;keyframes?:TransformKeyframe[]}})=>unknown):()=>void;
+ onCommand(fn: (command: {command:string;args:{agent?:string;expected?:{projectId:string;sequence:string|null;updatedAt:string;revision:number};action?:Action;asset?:Omit<Asset,'id'>;frame?:number;clipId?:string;graphicId?:string;captionId?:string;videoLayerId?:string;id?:string;status?:string;message?:string;progress?:number;panel?:string;value?:number;text?:string;speaker?:string;style?:CaptionStyle;startFrame?:number;frames?:number;template?:MotionGraphic['template'];color?:string;accent?:string;opacity?:number;design?:GraphicDesign;assetId?:string;track?:number;x?:number;y?:number;scale?:number;keyframes?:TransformKeyframe[]}})=>unknown):()=>void;
  newProject():Promise<void>;
  prepareFilmstripSample(id:'motion'|'shapes'):Promise<Omit<Asset,'id'>>;
  inspectCapCutDraft():Promise<CapCutDraftSummary|null>;

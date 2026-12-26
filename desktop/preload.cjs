@@ -1,5 +1,7 @@
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 contextBridge.exposeInMainWorld('studio',{
+ planAgent:request=>ipcRenderer.invoke('assistant:plan',request),
+ cancelAgent:()=>ipcRenderer.invoke('assistant:cancel'),
  onCommand:fn=>{const listener=async(_e,id,command)=>{
   try {await ipcRenderer.invoke('command:reply',id,{ok:true,value:await fn(command)});}
   catch(e){await ipcRenderer.invoke('command:reply',id,{ok:false,error:String(e.message||e)});}

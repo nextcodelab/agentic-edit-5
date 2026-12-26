@@ -1,3 +1,5 @@
+import {StudioBrand} from './components/StudioBrand';
+import {frameOf} from './core/agent-plan.mjs';
 import { Button, Input, Progress, Select } from "./components/ui";
 import {
   useCallback,
@@ -815,7 +817,28 @@ export default function App() {
     () =>
       window.studio.onCommand(async ({ command, args }) => {
         const p = current.current;
-        log("local · " + command);
+        if(command!=="status")log("local · " + command);
+        if (['edit','text','caption','sticker','seek'].includes(command)) {
+          const at=frameOf(p,args.action,args.startFrame??args.frame??uiContext.current.frame);
+          const message=(args.agent==='codex'?'Codex':args.agent==='claude'?'Claude Code':'CLI')+' · '+(args.action?.type??command)+' · '+t('Frame')+' '+at;
+          setAgentTask({status:'running',message,progress:null});
+          log(message);
+          try {
+            if (args.expected && (args.expected.projectId!==p.id || args.expected.sequence!==(p.activeSequenceId??null) ||
+              args.expected.updatedAt!==p.updatedAt || args.expected.revision!==revision)) throw Error(t('Timeline changed. Request a fresh edit.'));
+            if (command==='edit' && !args.action) throw Error('Action required');
+            const result=await execute();
+            if(command!=='seek')seekCommand.current(at);
+            setAgentTask({status:'completed',message,progress:100});
+            return result;
+          } catch(error) {
+            setAgentTask({status:'error',message:message+' · '+String(error),progress:null});
+            log(message+' · '+String(error));
+            throw error;
+          }
+        }
+        return execute();
+        async function execute(){
         if (command === "import" && args.asset) {
           const next = addAsset(p, args.asset);
           await window.studio.registerMedia(next.assets);
@@ -826,6 +849,7 @@ export default function App() {
         if (command === "status")
           return {
             brand: "Agentic Editor Pro",
+            revision,
             project: p,
             selected: uiContext.current.selected,
             frame: uiContext.current.frame,
@@ -1106,11 +1130,14 @@ export default function App() {
           return { projectId: next.id, clips: next.clips.length };
         }
         throw Error("Use status or edit with an action");
+        }
       }),
     [
       edit,
       commit,
       log,
+      t,
+      revision,
       playing,
       agentTask,
       panelWidths,
@@ -1814,18 +1841,10 @@ export default function App() {
       >
         <Button
           className="brand"
-          title={t("Start")}
+          title={t("Start")} aria-label={t("Start")}
           onClick={() => navigate("start")}
         >
-          <span className="mark" aria-hidden="true">
-            <svg viewBox="0 0 100 100">
-              <path
-                fill="currentColor"
-                d="M15 76 41 25h17L31 76zM48 76 70 34 86 64H73l-4-8-11 20z"
-              />
-            </svg>
-          </span>
-          <b>Agentic Editor Pro</b>
+          <StudioBrand />
         </Button>
         {page !== "start" && (
           <span className="title-project">
@@ -3789,7 +3808,18 @@ export default function App() {
               selected={selected}
               frame={frame}
               skillIds={skillIds}
-              onApply={edit}
+              key={project.id+':'+project.activeSequenceId}
+              onApply={(action,base,at) => {
+                if(current.current!==base)throw Error(t('Timeline changed. Request a fresh edit.'));
+                const target=frameOf(base,action,at);
+                edit(action);
+                seekCommand.current(target);
+                setPage("editor");
+              }}
+              onTask={(status,message,progress)=>{
+                setAgentTask({status,message,progress});
+                log('agent · '+status+' · '+message);
+              }}
               onLog={log}
               onClose={() => {
                 log("panel · assistant closed");
@@ -4465,7 +4495,7 @@ export default function App() {
         </Button>
         {agentTask?.status === "running" && (
           <span
-            className="agent-task-status"
+            className="agent-task-status planning"
             role="status"
             title={agentTask.message}
           >
@@ -4515,7 +4545,7 @@ export default function App() {
           </Button>
         )}
         <span>
-          {logs.at(-1)?.message ?? t("Offline workspace")} ·{" "}
+          {!agentTask?.message && (logs.at(-1)?.message ?? t("Offline workspace"))+' · '}
           {t("Local command channel")}
         </span>
       </footer>

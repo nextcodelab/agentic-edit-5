@@ -1,3 +1,4 @@
+import {createAgentPlanner} from './agent-planner.mjs';
 import { captionsToSrt } from '../src/core/srt.mjs';
 import { app, BrowserWindow, dialog, ipcMain, protocol, Menu, session, systemPreferences,safeStorage,shell,screen } from 'electron';
 import { fileURLToPath } from 'node:url';
@@ -85,6 +86,11 @@ app.setName('Agentic Editor Pro');
 if(process.env.AEP_USER_DATA_DIR&&isAbsolute(process.env.AEP_USER_DATA_DIR))app.setPath('userData',process.env.AEP_USER_DATA_DIR);
 async function boot(){
 await app.whenReady();
+const agentPlanner=createAgentPlanner();
+handle('assistant:plan',request=>agentPlanner.plan(request));
+handle('assistant:cancel',()=>agentPlanner.cancel());
+app.on('before-quit',()=>agentPlanner.cancel());
+app.on('render-process-gone',(_event,contents)=>{if(contents===win?.webContents)agentPlanner.cancel();});
 let microphoneUntil=0;
 session.defaultSession.setPermissionRequestHandler((contents,permission,callback,details)=>{
  const allowed=contents===win?.webContents&&permission==='media'&&Date.now()<microphoneUntil&&

@@ -10,7 +10,7 @@ export function TimelineLayerClip({range,total,scale,fps,asset,audioAsset,label,
  const shown=draft??range;
  const down=(e:PointerEvent<HTMLDivElement>)=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();e.currentTarget.focus();
   const edge=(e.target as HTMLElement).closest<HTMLElement>('[data-edge]')?.dataset.edge;
-  const scroll=e.currentTarget.closest<HTMLElement>('.timeline');
+  const scroll=e.currentTarget.closest<HTMLElement>('.track-scroll');
   drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,edge:edge==='left'||edge==='right'?edge:'move',moved:false,next:range,scroll,scrollLeft:scroll?.scrollLeft??0};e.currentTarget.setPointerCapture(e.pointerId);
  };
  const move=(e:PointerEvent<HTMLDivElement>)=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;
@@ -44,11 +44,12 @@ export function TimelineLayerClip({range,total,scale,fps,asset,audioAsset,label,
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=range.startFrame+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?fps:1);
    onChange({...range,startFrame:Math.max(0,Math.min(total-range.frames,n))});}
  };
- return <div data-timeline-item={itemId} role="button" tabIndex={0} aria-label={label} aria-selected={selected} title={label} className={'timeline-layer-clip '+(asset?'visual-layer-clip':'')}
+ return <div data-timeline-item={itemId} data-cut={(range.inFrame??0)+':'+range.frames} data-adjusting={draft?drag.current?.edge:undefined} role="button" tabIndex={0} aria-label={label} aria-selected={selected} title={label} className={'timeline-layer-clip '+(asset?'visual-layer-clip':'')}
   style={{left:shown.startFrame*scale,width:Math.max(12,shown.frames*scale)}} onPointerDown={down} onPointerMove={move} onPointerUp={end}
   onLostPointerCapture={()=>{drag.current=null;setDraft(null);}} onKeyDown={key}>
   {asset&&showThumbnails&&<Filmstrip asset={asset} inFrame={shown.inFrame??0} frames={shown.frames} fps={fps} width={Math.max(12,shown.frames*scale)}/>}
   {audioAsset&&showWaveforms&&<AudioWaveform assetId={audioAsset.id} start={(shown.inFrame??0)/fps} duration={shown.frames/fps}/>}
   <span data-edge="left" className="layer-handle left"/>{showLabel&&<span className="layer-clip-label">{label}</span>}<span data-edge="right" className="layer-handle right"/>
+  {draft&&<span aria-hidden className="cut-delta">{drag.current?.edge==='move'?draft.startFrame:draft.frames} f{draft.track!==undefined?' · V'+(draft.track+1):''}</span>}
  </div>;
 }

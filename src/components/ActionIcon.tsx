@@ -1,4 +1,5 @@
 const paths = {
+  skill: 'M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14M6 9h3M6 13h3M15 9h3M15 13h3',
   add: 'M12 5v14M5 12h14',
   file: 'M6 3h8l4 4v14H6zM14 3v5h4',
   folder: 'M3 7V5h7l3 3h8v12H3zM3 8h18',
@@ -63,7 +64,7 @@ const groups: [IconName, RegExp][] = [
 ];
 const exact: Record<string,IconName> = {
   'Project library':'grid','Project dashboard':'grid','Project history':'history','Export history':'history',
-  'Editing tools':'tools','Export formats':'export','Local skills':'plugin','Tools':'tools','Media library':'image',
+  'Editing tools':'tools','Export formats':'export','Local skills':'skill','Tools':'tools','Media library':'image',
   'Stock media':'image','Sound library':'audio','Translate captions':'translate','Caption speakers':'person',
   'Import SRT':'import','Export SRT':'export','Export WAV':'export','FCPXML':'export','Copy frame details':'copy',
   'Project':'folder','Insert':'add','Caption':'captions','Sticker':'image','Emoji':'spark',

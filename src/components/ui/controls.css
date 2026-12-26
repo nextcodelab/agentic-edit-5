@@ -2,9 +2,9 @@
 :root {
   --ui-control-height: 24px;
   --ui-control-height-large: 40px;
-  --ui-control-radius: 5px;
-  --ui-surface-radius: 9px;
-  --ui-control-padding-inline: 8px;
+  --ui-control-radius: 3px;
+  --ui-surface-radius: 5px;
+  --ui-control-padding-inline: 7px;
   --ui-field-padding-inline: 6px;
   --ui-control-border: var(--line);
   --ui-control-surface: var(--raised);

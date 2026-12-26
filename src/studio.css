@@ -544,8 +544,9 @@ footer .workspace-root code {
   height: 32px;
   display: flex;
   align-items: center;
-  padding: 0 0 0 10px;
-  gap: 12px;
+  padding: 0 0 0 5px;
+  gap: 8px;
+  font-size: 12px;
   flex-shrink: 0;
   background: var(--panel);
   border-bottom: 1px solid var(--line);
@@ -708,11 +709,46 @@ footer .workspace-root code {
   }
 }
 .titlebar .brand {
+  flex: none;
+  min-height: 24px;
+  padding: 0 4px;
+  gap: 6px;
+  border: 0;
+  background: transparent;
   font-size: 12px;
   -webkit-app-region: no-drag;
 }
+.studio-monogram {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+.studio-playhead { color: var(--text); }
+.titlebar .brand b {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  font-weight: 650;
+  letter-spacing: -.2px;
+}
+.titlebar .brand b span {
+  padding: 0 4px;
+  border-radius: 3px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
 .title-project {
+  min-width: 0;
   flex: 1;
+  padding-left: 9px;
+  border-left: 1px solid var(--line);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -727,7 +763,7 @@ footer .workspace-root code {
   height: 100%;
   -webkit-app-region: no-drag;
 }
-.title-actions { min-width: 0; flex: 1; justify-content: flex-end; }
+.title-actions { flex: 0 0 auto; margin-left: auto; gap: 2px; }
 .window-controls { flex: 0 0 auto; }
 .title-actions select {
   width: auto;
@@ -746,6 +782,22 @@ footer button {
   background: transparent;
   border-color: transparent;
 }
+.titlebar .brand:hover,
+.title-actions button:enabled:hover,
+.top button:enabled:not(.primary):hover,
+.project-menu summary:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.title-actions .window-close:hover:enabled {
+  background: var(--danger);
+  color: var(--danger-ink);
+}
+.titlebar :is(button, summary, select):focus-visible,
+.top :is(button, summary):focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: -1px;
+}
 .title-actions button.active {
   background: var(--hover);
   color: var(--accent);
@@ -762,8 +814,9 @@ footer button {
 }
 .top {
   height: 32px;
-  padding: 0 9px;
-  gap: 3px;
+  font-size: 12px;
+  padding: 0 6px;
+  gap: 2px;
   background: var(--surface);
 }
 .top button.primary {
@@ -1619,6 +1672,9 @@ footer button {
   background: linear-gradient(transparent, var(--shadow));
 }
 .workspace-navigation {
+  padding-right: 6px;
+  margin-right: 4px;
+  border-right: 1px solid var(--line);
   display: flex;
   gap: 2px;
   align-items: center;
@@ -1630,6 +1686,36 @@ footer button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+.workspace-navigation button[aria-current="page"] {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  box-shadow: inset 0 -2px var(--accent);
+}
+:is(.title-actions, .top) .project-menu > div {
+  padding: 3px;
+  border-radius: var(--ui-surface-radius);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--shadow) 48%, transparent);
+}
+:is(.title-actions, .top) .project-menu button {
+  min-height: 24px;
+  padding-inline: 7px;
+  border-radius: var(--ui-control-radius);
+}
+:is(.title-actions, .top) .project-menu summary {
+  min-height: 24px;
+  padding-block: 3px;
+  border-radius: var(--ui-control-radius);
+}
+@media (max-width: 800px) {
+  .titlebar .brand b { display: none; }
+  .title-actions > button:has(> .action-icon) {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 5px;
+  }
+  .title-actions select { max-width: 76px; }
+  .window-controls button { width: 30px; }
 }
 .editor-page {
   display: contents;

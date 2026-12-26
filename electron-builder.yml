@@ -7,14 +7,18 @@ asarUnpack:
   - tools/local-generator.mjs
   - tools/local-speech.ps1
   - tools/editor.mjs
+  - tools/agent.mjs
   - tools/editor.cmd
   - desktop/pipe.mjs
+  - desktop/agent-planner.mjs
+  - src/core/*.mjs
 files:
   - dist/**/*
   - desktop/**/*
   - tools/local-generator.mjs
   - tools/local-speech.ps1
   - tools/editor.mjs
+  - tools/agent.mjs
   - tools/editor.cmd
   - src/core/*.mjs
   - src/engines/hyperframes/*.mjs

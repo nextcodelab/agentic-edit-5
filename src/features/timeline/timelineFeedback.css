@@ -1,0 +1,45 @@
+.track .cut-cue {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: inset 0 0 0 1px var(--panel);
+  transform-origin: left center;
+  overflow: hidden;
+  font: 600 11px/18px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--accent-ink);
+}
+.track .cut-cue:not(:empty) {
+  background: linear-gradient(var(--accent), var(--accent)) center 2px / 54px 16px no-repeat,
+              color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.track .cut-cue[data-kind="trim"] { border-inline-width: 4px; }
+.track .cut-cue[data-kind="target"] { border-color: var(--focus); }
+.track [data-adjusting],
+.track [data-drop-target] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  z-index: 2;
+}
+.track [data-drop-target] { box-shadow: inset 5px 0 0 var(--accent); }
+.track .cut-delta {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: 4px;
+  padding-inline: 4px;
+  border-radius: 3px;
+  font: 600 11px/17px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.track [data-adjusting="right"] .cut-delta { left: auto; right: 4px; }

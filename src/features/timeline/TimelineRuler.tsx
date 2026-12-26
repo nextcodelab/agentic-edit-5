@@ -1,7 +1,9 @@
+import {useTimelineFeedback} from './useTimelineFeedback';
 import {useEffect,useRef,useState,type PointerEvent,type KeyboardEvent} from 'react';
 export function TimelineRuler({frame,total,fps,scale,width,onSeek,label,onScrubStart,onScrubEnd}:{frame:number;total:number;fps:number;scale:number;width:number;onSeek:(f:number)=>void;label:string;onScrubStart?:()=>void;onScrubEnd?:()=>void}){
  const pointer=useRef<number|null>(null);
  const ruler=useRef<HTMLDivElement>(null);
+ useTimelineFeedback(ruler,scale);
  const [viewport,setViewport]=useState({left:0,width:0});
  useEffect(()=>{
   const scroll=ruler.current?.closest('.track-scroll');

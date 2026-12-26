@@ -83,3 +83,18 @@ See [OpenChatCut comparison](docs/OPENCHATCUT_COMPARISON.md) for implemented cap
 - Create reusable text and shape designs in the graphics editor and save or load the design as JSON.
 
 Local tools and models are configured under Editing tools → Tools. See [the capability comparison](docs/OPENCHATCUT_COMPARISON.md) for current limitations and verification steps.
+
+## Editing with Codex CLI or Claude Code
+
+Start the app and open Assistant. Choose a signed-in native CLI, then select a clip and position the playhead. Review edits is the default. Live edit commits a validated batch as one undo step. Ask only allows answers without edits. Changing the project while a proposal is pending makes it stale. Sign in with the CLI outside the editor. Use AEP_CODEX_PATH or AEP_CLAUDE_PATH for a custom executable location.
+
+The chosen provider receives the request, recent conversation, and active timeline metadata including clip names, captions and timing. The planner does not receive source media or local asset paths. Local model uses the separate model configuration in Tools. The footer shows the current operation and target frame. Expand Command log to review activity.
+
+From the source checkout, run these PowerShell examples with the editor open. The first requests a proposal. The second makes a real timeline change.
+
+```powershell
+node tools/editor.mjs agent '{"provider":"codex","mode":"review","message":"Suggest a subtle zoom on the selected clip"}'
+node tools/editor.mjs agent '{"provider":"codex","mode":"live","message":"Split the selected clip at the playhead"}'
+```
+
+Choose provider claude for Claude Code. For deterministic edits use the existing edit, caption, text and sticker commands. A review response includes action and expected project state. Keep both fields when submitting it to edit so stale proposals are rejected.
